@@ -13,6 +13,10 @@
   --rust:#a94f2b;--rust-dark:#71351f;--line:rgba(36,34,30,.14);
 }
 *{box-sizing:border-box}
+/* Custom black pointer, matching the reference cursor */
+html,body,body *{
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='48' viewBox='0 0 40 48'%3E%3Cpath d='M7 4 L31 14 L20 19 L15 32 Z' fill='%23111111' stroke='%23ffffff' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E") 7 4, auto !important;
+}
 html,body{margin:0;height:100%;overflow:hidden}
 body{
   font-family:"DM Sans",system-ui,sans-serif;color:var(--cream);
