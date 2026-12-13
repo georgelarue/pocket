@@ -330,7 +330,7 @@ function tearOpen(){
     bag.appendChild(el);
     return phys(el,{vx:nrm[0]*s*(3+Math.random()*2),vy:nrm[1]*s*3-2.5,vr:s*(1.4+Math.random()*1.4),ox:c[0]+'px '+c[1]+'px',kill:1400})});
   noise(.5,2600,.7,.22);noise(.35,900,.8,.12);
-  title('It's <i>yours</i>.',files.length+' file'+(files.length>1?'s':'')+' · '+fmt(files.reduce((a,f)=>a+f.size,0)));
+  title("It's <i>yours</i>.",files.length+' file'+(files.length>1?'s':'')+' · '+fmt(files.reduce((a,f)=>a+f.size,0)));
   spill(mid)
 }
 async function spill(mid){
