@@ -1,60 +1,136 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pochette</title>
+<title>Pouch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--cw:132px;--ch:150px}
+:root{
+  --cw:132px;--ch:150px;
+  --ink:#24221e;--cream:#f4efe5;--paper:#e9c99a;
+  --rust:#a94f2b;--rust-dark:#71351f;--line:rgba(36,34,30,.14);
+}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden}
-body{font-family:"DM Sans",system-ui,sans-serif;color:#fbeed6;-webkit-user-select:none;user-select:none;touch-action:none;
-  background:radial-gradient(110% 85% at 50% 38%,#bd5d1d 0,#a64e14 48%,#7d390c 100%)}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;z-index:50;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-#head{position:fixed;left:0;right:0;top:0;z-index:20;text-align:center;padding:4.5vh 22px 0;pointer-events:none}
-h1{font:600 clamp(28px,5.6vw,50px)/1.03 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 8px;text-shadow:0 2px 0 #0003}
-h1 i{color:#ffd8a0}
-#sub{margin:0;font-size:clamp(13px,2.2vw,16px);opacity:.78;font-weight:500}
-#stage{position:fixed;inset:0;overflow:hidden}
-#bag{position:absolute;left:0;top:0;width:360px;height:400px;transform-origin:50% 50%;cursor:grab;touch-action:none;
-  filter:drop-shadow(0 26px 22px #3a190666) drop-shadow(0 4px 5px #3a190655)}
-#bag.lift{cursor:grabbing;filter:drop-shadow(0 46px 34px #3a190666) drop-shadow(0 6px 8px #3a190655)}
+body{
+  font-family:"DM Sans",system-ui,sans-serif;color:var(--cream);
+  -webkit-user-select:none;user-select:none;touch-action:none;
+  background:
+    radial-gradient(ellipse at 50% 34%,rgba(226,151,91,.28),transparent 42%),
+    linear-gradient(145deg,#282722 0%,#343129 52%,#24231f 100%);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:34px 34px;
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:screen;z-index:50;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+#head{
+  position:fixed;left:0;right:0;top:0;z-index:20;text-align:center;
+  padding:clamp(28px,5vh,58px) 22px 0;pointer-events:none
+}
+h1{
+  font:600 clamp(34px,6vw,58px)/.98 Fraunces,Georgia,serif;
+  letter-spacing:-.045em;margin:0 0 12px;color:#f7f0e4;
+  text-shadow:0 2px 18px #0003
+}
+h1 i{color:#e8ad76;font-style:italic}
+#sub{
+  margin:0 auto;max-width:560px;font-size:clamp(12px,1.8vw,14px);
+  line-height:1.55;letter-spacing:.015em;color:#d0c8b9;font-weight:500
+}
+#stage{position:fixed;inset:0;overflow:hidden;z-index:2}
+#bag{
+  position:absolute;left:0;top:0;width:360px;height:400px;
+  transform-origin:50% 50%;cursor:grab;touch-action:none;
+  filter:drop-shadow(0 30px 28px #08080688) drop-shadow(0 5px 8px #08080666)
+}
+#bag.lift{cursor:grabbing;filter:drop-shadow(0 46px 38px #08080699) drop-shadow(0 8px 12px #08080666)}
 #bag.sender{cursor:default}
 .L{position:absolute;display:block}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:15}
-.card{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);
-  background:#fbf3e3;border-radius:10px;padding:8px;box-shadow:0 16px 26px -10px #0009,inset 0 0 0 1px #0000001a;color:#4a2c10;will-change:transform}
-.card .th{height:72%;border-radius:6px;background:#e7d2ad center/cover;display:grid;place-items:center;font:700 20px "DM Sans";color:#8a5a2b;overflow:hidden;position:relative}
-.card .th b{background:#c9a06c;color:#fff7e8;padding:6px 9px;border-radius:6px;box-shadow:0 2px 0 #9b7440}
-.card .nm{font:700 11px "DM Sans";margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card .sz{font:500 10px "DM Sans";color:#9a7b55;margin-top:1px}
-.card.dl{cursor:pointer;transition:filter .2s}.card.dl:hover{filter:brightness(1.06)}
+.card{
+  position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);
+  margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);
+  background:#f4eee2;border-radius:5px;padding:8px;
+  box-shadow:0 18px 34px -12px #000a,inset 0 0 0 1px #34261716;
+  color:#30291f;will-change:transform
+}
+.card .th{
+  height:72%;border-radius:2px;background:#dfcfb5 center/cover;
+  display:grid;place-items:center;font:700 20px "DM Sans";
+  color:#76583b;overflow:hidden;position:relative
+}
+.card .th b{
+  background:#8d6540;color:#fff8ed;padding:6px 9px;border-radius:2px;
+  letter-spacing:.06em;font-size:11px
+}
+.card .nm{
+  font:700 11px "DM Sans";margin-top:7px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap
+}
+.card .sz{font:500 10px "DM Sans";color:#927e65;margin-top:1px}
+.card.dl{cursor:pointer;transition:filter .2s,box-shadow .2s}
+.card.dl:hover{filter:brightness(1.05);box-shadow:0 22px 38px -12px #000b}
 .pc{position:absolute;left:0;top:0;width:360px;height:400px}
 .pc>div{position:absolute;inset:0;background-size:100% 100%}
 .pc svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
-#ui{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 16px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+#ui{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 18px max(26px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;gap:13px
+}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.btn{font:700 15px "DM Sans";border:0;border-radius:99px;padding:14px 24px;cursor:pointer;color:#4a2c10;position:relative;overflow:hidden;
-  background:linear-gradient(#fff3dc,#efd9b3);box-shadow:inset 0 1px #fff,inset 0 -3px #d1b184,0 12px 22px -10px #000a;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;pointer-events:none}
-.btn.dk{color:#ffe9c6;background:linear-gradient(#5e3a1a,#391f0e);box-shadow:inset 0 1px #ffffff30,inset 0 -3px #1c0e05,0 12px 22px -10px #000a}
-.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:560px}
-.chip{font:600 12px "DM Sans";background:#00000030;border-radius:99px;padding:6px 8px 6px 12px;display:flex;gap:8px;align-items:center;max-width:210px}
-.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip button{all:unset;cursor:pointer;opacity:.7;font-size:15px;line-height:1}
-.pill{display:flex;align-items:center;gap:8px;background:#fbf0dc;color:#4a2c10;border-radius:99px;padding:6px 6px 6px 18px;max-width:min(520px,92vw);box-shadow:inset 0 2px 4px #0002,0 10px 20px -10px #000a}
-.pill code{font:700 13px ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.pill .btn{padding:10px 16px;font-size:13px}
-.msg{font-size:14px;font-weight:600;min-height:20px;text-align:center}
+.btn{
+  font:700 13px "DM Sans";letter-spacing:.025em;border:1px solid #f7e9d2;
+  border-radius:3px;padding:15px 23px;cursor:pointer;color:#29251f;
+  position:relative;overflow:hidden;background:#f2e7d4;
+  box-shadow:0 8px 24px -12px #000a;transition:transform .18s,background .18s,border-color .18s
+}
+.btn:hover{transform:translateY(-2px);background:#fff8eb}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.42;pointer-events:none}
+.btn.dk{
+  color:#f6eee2;background:#38352e;border-color:#6b6254;
+  box-shadow:0 8px 24px -12px #000a
+}
+.btn.dk:hover{background:#49443a;border-color:#a99b83}
+.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:560px}
+.chip{
+  font:600 11px "DM Sans";letter-spacing:.01em;background:#f1e7d5;color:#383027;
+  border-radius:3px;padding:7px 9px 7px 12px;display:flex;gap:9px;align-items:center;max-width:230px
+}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{all:unset;cursor:pointer;opacity:.65;font-size:16px;line-height:1}
+.pill{
+  display:flex;align-items:center;gap:8px;background:#f4eee2;color:#30291f;
+  border-radius:3px;padding:6px 6px 6px 16px;max-width:min(520px,92vw);
+  box-shadow:0 12px 30px -14px #000a
+}
+.pill code{
+  font:700 12px ui-monospace,Menlo,monospace;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;flex:1
+}
+.pill .btn{padding:10px 15px;font-size:12px}
+.msg{font-size:12px;font-weight:600;min-height:18px;text-align:center;color:#e8d9c4}
 .hidden{display:none!important}
-#hot{position:fixed;inset:10px;border:3px dashed #ffe0b0aa;border-radius:28px;z-index:10;pointer-events:none;opacity:0;transition:.2s}
+#hot{
+  position:fixed;inset:12px;border:1px dashed #e7b487;border-radius:4px;
+  z-index:10;pointer-events:none;opacity:0;transition:.2s
+}
 #hot.on{opacity:1}
-.dlb{min-width:240px;font-size:17px;padding:17px 30px;display:flex;align-items:center;justify-content:center;gap:10px}
-.dlb .fill{position:absolute;inset:0;background:linear-gradient(#8bd36f,#5fae48);transform:scaleX(0);transform-origin:left;z-index:0}
+.dlb{
+  min-width:240px;font-size:14px;padding:17px 30px;display:flex;
+  align-items:center;justify-content:center;gap:10px
+}
+.dlb .fill{position:absolute;inset:0;background:linear-gradient(#8ebd78,#5f9650);transform:scaleX(0);transform-origin:left;z-index:0}
 .dlb>*{position:relative;z-index:1}
-.dlb svg{width:20px;height:20px;animation:nod 1.6s ease-in-out infinite}
+.dlb svg{width:19px;height:19px;animation:nod 1.6s ease-in-out infinite}
 @keyframes nod{50%{transform:translateY(3px)}}
 .dlb.go svg{animation:fall .8s cubic-bezier(.6,0,1,.7) forwards}
 @keyframes fall{0%{transform:translateY(0)}60%{transform:translateY(26px);opacity:0}61%{transform:translateY(-26px);opacity:0}100%{transform:translateY(0);opacity:1}}
@@ -62,6 +138,12 @@ h1 i{color:#ffd8a0}
 .dlb.done{color:#fff}
 .pop{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.8)}}
+@media(max-width:520px){
+  #head{padding-top:28px}
+  #ui{gap:10px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .btn{padding:13px 18px}
+  .row{gap:8px}
+}
 </style>
 </head>
 <body>
@@ -72,28 +154,28 @@ h1 i{color:#ffd8a0}
   <div class="chips" id="chips"></div>
   <div class="msg" id="msg"></div>
   <div class="row" id="rowS">
-    <button class="btn" id="pickB">Choisir des fichiers</button>
-    <button class="btn dk" id="closeB" disabled>Fermer la poche</button>
+    <button class="btn" id="pickB">Choose files</button>
+    <button class="btn dk" id="closeB" disabled>Seal the pouch</button>
   </div>
   <div class="hidden" id="res">
-    <div class="pill"><code id="link"></code><button class="btn dk" id="copyB">Copier</button></div>
-    <div class="row" style="margin-top:12px"><button class="btn" id="shareB">Partager</button><button class="btn" onclick="location.href=location.pathname">Nouvelle poche</button></div>
+    <div class="pill"><code id="link"></code><button class="btn dk" id="copyB">Copy</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="shareB">Share</button><button class="btn" onclick="location.href=location.pathname">New pouch</button></div>
   </div>
   <div class="hidden" id="dl">
     <button class="btn dlb" id="dlB"><span class="fill"></span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg><span id="dlT">Télécharger</span></button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg><span id="dlT">Download</span></button>
   </div>
-  <button class="btn hidden" id="easyB" style="padding:8px 14px;font-size:12px;opacity:.75">ou ouvre-la d’un clic</button>
+  <button class="btn hidden" id="easyB" style="padding:8px 14px;font-size:12px;opacity:.75">or open it with one click</button>
 </div>
 <input type="file" id="pick" multiple hidden>
 <script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id), W=360, H=400, FH=150;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
-const fmt=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' Ko':(n/1e6).toFixed(n<1e7?1:0)+' Mo';
+const fmt=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(n<1e7?1:0)+' MB';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
-/* ================= PAPIER KRAFT (généré pixel par pixel) ================= */
+/* ================= KRAFT PAPER (generated pixel by pixel) ================= */
 function hash(x,y){let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
 function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
   return(hash(xi,yi)*(1-u)+hash(xi+1,yi)*u)*(1-v)+(hash(xi,yi+1)*(1-u)+hash(xi+1,yi+1)*u)*v}
@@ -140,23 +222,23 @@ function closedBag(body,flap){
   x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);return c;
 }
 
-/* ================= SONS (synthétisés) ================= */
+/* ================= SOUND (synthesized) ================= */
 let ac;const A=()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return ac};
 function noise(dur,f,q,g){const c=A();if(!c)return;if(c.state==='suspended')c.resume();const b=c.createBuffer(1,c.sampleRate*dur|0,c.sampleRate),d=b.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,1.5);const s=c.createBufferSource();s.buffer=b;
   const fl=c.createBiquadFilter();fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;const gn=c.createGain();gn.gain.value=g;s.connect(fl).connect(gn).connect(c.destination);s.start()}
 addEventListener('pointerdown',()=>{const c=A();c&&c.state==='suspended'&&c.resume()});
 
-/* ================= RÉSEAU ================= */
+/* ================= NETWORK ================= */
 async function rpc(fn,a){const r=await fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(a||{})});
-  if(!r.ok)throw new Error('Erreur serveur ('+r.status+'). As-tu lancé le SQL ?');return r.json()}
+  if(!r.ok)throw new Error('Something went wrong serveur ('+r.status+'). Have you run the SQL setup?');return r.json()}
 function upload(tok,i,f,onp){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',CFG.url+'/storage/v1/object/bags/'+tok+'/'+i);
   x.setRequestHeader('apikey',CFG.key);x.setRequestHeader('x-upsert','false');x.setRequestHeader('Content-Type',f.type||'application/octet-stream');
-  x.upload.onprogress=e=>onp(e.loaded);x.onload=()=>x.status<300?res():rej(new Error('Envoi refusé ('+x.status+')'));x.onerror=()=>rej(new Error('Réseau coupé'));x.send(f)})}
+  x.upload.onprogress=e=>onp(e.loaded);x.onload=()=>x.status<300?res():rej(new Error('Upload rejected ('+x.status+')'));x.onerror=()=>rej(new Error('Connection lost'));x.send(f)})}
 async function sign(tok,i,name,dl,ttl){const r=await fetch(CFG.url+'/storage/v1/object/sign/bags/'+tok+'/'+i,{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:ttl||600})});
   if(!r.ok)throw new Error('sign');const j=await r.json();return CFG.url+'/storage/v1'+j.signedURL+(dl?'&download='+encodeURIComponent(name):'')}
 
-/* ================= SCÈNE ================= */
+/* ================= SCENE ================= */
 const bag=$('bag'),fx=$('fx');let S=1,cx0=0,cy0=0,bx=0,by=0,rot=0,vx=0,vy=0,lift=false,dragging=false,intro=null,mode='';
 const token=new URLSearchParams(location.search).get('p');
 function layout(){
@@ -170,7 +252,7 @@ const toLocal=(px,py)=>{const a=-rot*Math.PI/180,dx=(px-cx0-bx)/S,dy=(py-cy0-by)
 const toPage=(lx,ly)=>{const a=rot*Math.PI/180,dx=(lx-W/2)*S,dy=(ly-H/2)*S;return[cx0+bx+dx*Math.cos(a)-dy*Math.sin(a),cy0+by+dx*Math.sin(a)+dy*Math.cos(a)]};
 function title(h,s){$('h1').innerHTML=h;$('sub').textContent=s}
 
-/* ---------- physique (fichiers + morceaux de poche) ---------- */
+/* ---------- physics (files + pouch pieces) ---------- */
 const bodies=[];let G=.75;
 function phys(el,o){const b=Object.assign({el,x:0,y:0,vx:0,vy:0,rot:0,vr:0,floor:null,rest:false,tidy:null,fade:false,ox:'50% 50%'},o);el.style.transformOrigin=b.ox;bodies.push(b);return b}
 function stepBodies(){
@@ -191,7 +273,7 @@ function loop(){
   stepBodies();requestAnimationFrame(loop)
 }
 
-/* ================= DÉCHIRER ================= */
+/* ================= TEARING ================= */
 let torn=false,pts=[],st=null,files=[],tokenOpen='',expMs=0,skew=0;
 const NS='http://www.w3.org/2000/svg';
 function pathAttr(p){return p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}
@@ -248,7 +330,7 @@ function tearOpen(){
     bag.appendChild(el);
     return phys(el,{vx:nrm[0]*s*(3+Math.random()*2),vy:nrm[1]*s*3-2.5,vr:s*(1.4+Math.random()*1.4),ox:c[0]+'px '+c[1]+'px',kill:1400})});
   noise(.5,2600,.7,.22);noise(.35,900,.8,.12);
-  title('Elle est <i>à toi</i>.',files.length+' fichier'+(files.length>1?'s':'')+' · '+fmt(files.reduce((a,f)=>a+f.size,0)));
+  title('It's <i>yours</i>.',files.length+' file'+(files.length>1?'s':'')+' · '+fmt(files.reduce((a,f)=>a+f.size,0)));
   spill(mid)
 }
 async function spill(mid){
@@ -264,35 +346,35 @@ async function spill(mid){
     b.tidy=[innerWidth/2+(col-(inRow-1)/2)*(cs+gap),baseY+(row-(rows-1)/2)*(chh+gap)];b.el.classList.add('dl')});
   await new Promise(r=>{const t=setInterval(()=>{if(bs.every(b=>b.settled)){clearInterval(t);r()}},100)});noise(.25,3000,.5,.08);
   bs.forEach((b,i)=>{b.el.onclick=()=>dlOne(files[i])});
-  const exp=()=>{const ms=expMs-(Date.now()+skew),m=Math.max(0,Math.floor(ms/60000));return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min':m+' min'};
-  $('sub').textContent=$('sub').textContent+' · disparaît dans '+exp();
-  $('dlT').textContent=n>1?'Tout télécharger':'Télécharger';$('dl').classList.remove('hidden');$('dl').classList.add('pop')
+  const exp=()=>{const ms=expMs-(Date.now()+skew),m=Math.max(0,Math.floor(ms/60000));return m>=60?Math.floor(m/60)+' hr '+String(m%60).padStart(2,'0')+' min':m+' min'};
+  $('sub').textContent=$('sub').textContent+' · expires in '+exp();
+  $('dlT').textContent=n>1?'Download all':'Download';$('dl').classList.remove('hidden');$('dl').classList.add('pop')
 }
 function makeCard(f){const el=document.createElement('div');el.className='card';
   const ext=(f.name.split('.').pop()||'').slice(0,4).toUpperCase();
   el.innerHTML='<div class="th"><b></b></div><div class="nm"></div><div class="sz"></div>';el.querySelector('b').textContent=ext||'FILE';el.querySelector('.nm').textContent=f.name;el.querySelector('.sz').textContent=fmt(f.size);return el}
-async function dlOne(f){try{const u=await sign(tokenOpen,f.i,f.name,true,120);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}catch(e){$('sub').textContent='Téléchargement impossible : la poche a peut-être expiré.'}}
+async function dlOne(f){try{const u=await sign(tokenOpen,f.i,f.name,true,120);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}catch(e){$('sub').textContent='Download failed: this pouch may have expired.'}}
 $('dlB').onclick=async()=>{const b=$('dlB');if(b.classList.contains('go'))return;b.classList.add('go');noise(.3,2800,.6,.08);
-  for(const f of files){await dlOne(f);await wait(450)}await wait(500);b.classList.add('done');$('dlT').textContent='Dans ton dossier ✓'};
+  for(const f of files){await dlOne(f);await wait(450)}await wait(500);b.classList.add('done');$('dlT').textContent='Saved to your downloads ✓'};
 
-/* ---------- réception ---------- */
+/* ---------- receiving ---------- */
 async function receive(){
-  mode='recv';title('Quelqu’un t’a envoyé une <i>poche</i>','Maintiens pour la déplacer · glisse un doigt pour la déchirer');layout();
+  mode='recv';title('Someone sent you a <i>pouch</i>','Press and hold to move it · drag to tear it open');layout();
   let d;try{d=await rpc('bag_open',{p_token:token})}catch(e){return gone(e.message)}
-  if(d.status!=='ok')return gone('Les poches disparaissent après 24 h, ou ce lien n’existe pas.');
+  if(d.status!=='ok')return gone('Pouches disappear after 24 hours, or this link may not exist.');
   files=d.files;tokenOpen=token;expMs=new Date(d.expires_at).getTime();skew=new Date(d.server_now).getTime()-Date.now();
   const cb=closedBag(paper(W,H,'body'),paper(W,H,'flap'));closedURL=cb.toDataURL();
   const im=document.createElement('div');im.className='pc';im.style.cssText='';im.innerHTML=`<div style="background-image:url(${closedURL})"></div>`;bag.appendChild(im);
   bx=0;by=-innerHeight;intro={v:0};applyT();noise(.3,3000,.5,.08);$('easyB').classList.remove('hidden')
 }
 $('easyB').onclick=()=>{if(torn||intro)return;pts=[];jit=0;const y=H*.36;for(let x=0;x<=W;x+=6)addPoint([x,y+Math.sin(x*.05)*6]);drawTear();tearOpen()};
-function gone(msg){mode='gone';title('Cette poche s’est <i>envolée</i>',msg);$('rowS').classList.add('hidden');$('chips').classList.add('hidden');
-  $('ui').insertAdjacentHTML('afterbegin','<button class="btn dk" onclick="location.href=location.pathname">Faire une poche</button>')}
+function gone(msg){mode='gone';title('This pouch has <i>flown away</i>',msg);$('rowS').classList.add('hidden');$('chips').classList.add('hidden');
+  $('ui').insertAdjacentHTML('afterbegin','<button class="btn dk" onclick="location.href=location.pathname">Create a pouch</button>')}
 
-/* ================= ENVOI ================= */
+/* ================= SENDING ================= */
 let items=[],back,flap,body,inside,closedC;
 function buildSender(){
-  mode='send';bag.classList.add('sender');title('Glisse tes fichiers dans la <i>poche</i>','Images, zip, PDF… 8 fichiers max · 25 Mo chacun · le lien dure 24 h');layout();
+  mode='send';bag.classList.add('sender');title('Drop your files into the <i>pouch</i>','Images, ZIPs, PDFs… up to 8 files · 25 MB each · link expires after 24 hours');layout();
   body=paper(W,H,'body');flap=paper(W,H,'flap');back=paper(W-24,290,'back');closedC=closedBag(body,flap);
   const L=(cv,css)=>{cv.className='L';cv.style.cssText=css;bag.appendChild(cv);return cv};
   L(back,'left:12px;top:-166px;width:336px;height:290px;border-radius:22px 22px 0 0;z-index:1;box-shadow:inset 0 4px 0 #ffe7bb55');
@@ -304,14 +386,14 @@ function buildSender(){
 }
 function refresh(){
   $('closeB').disabled=!items.length;const c=$('chips');c.innerHTML='';
-  items.forEach(it=>{const d=document.createElement('div');d.className='chip';d.innerHTML='<span></span><button title="Retirer">×</button>';d.firstChild.textContent=it.f.name+' · '+fmt(it.f.size);
+  items.forEach(it=>{const d=document.createElement('div');d.className='chip';d.innerHTML='<span></span><button title="Remove">×</button>';d.firstChild.textContent=it.f.name+' · '+fmt(it.f.size);
     d.lastChild.onclick=()=>{items=items.filter(x=>x!==it);it.el.remove();refresh()};c.appendChild(d)})
 }
 function addFiles(list){
   const msg=$('msg');msg.textContent='';
   for(const f of list){
-    if(items.length>=8){msg.textContent='8 fichiers maximum par poche.';break}
-    if(f.size>26214400){msg.textContent='« '+f.name+' » dépasse 25 Mo.';continue}
+    if(items.length>=8){msg.textContent='A pouch can hold up to 8 files.';break}
+    if(f.size>26214400){msg.textContent='“'+f.name+'” is larger than 25 MB.';continue}
     if(!f.size){continue}
     const it={f,el:makeCard({name:f.name,size:f.size,mime:f.type})};
     if(/^image\/(png|jpe?g|webp|gif)$/.test(f.type)){const t=it.el.querySelector('.th');t.textContent='';t.style.backgroundImage='url('+URL.createObjectURL(f)+')'}
@@ -326,11 +408,11 @@ addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e
 let sealing=false;
 $('closeB').onclick=async()=>{
   if(sealing||!items.length)return;sealing=true;$('rowS').classList.add('hidden');$('chips').classList.add('hidden');$('msg').textContent='';
-  title('Je <i>ferme</i> la poche…','Un instant, je scelle tout ça.');
+  title('Sealing the <i>pouch</i>…','Just a moment — securing your files.');
   const total=items.reduce((a,i)=>a+i.f.size,0),loaded=new Array(items.length).fill(0);let result=null,err=null;
-  const job=(async()=>{try{const c=await rpc('bag_create');if(c.error)throw new Error(c.error==='rate'?'Doucement ! Réessaie dans quelques minutes.':'Erreur');
-    await Promise.all(items.map((it,i)=>upload(c.token,i,it.f,l=>{loaded[i]=l;$('msg').textContent='Scellage… '+Math.round(loaded.reduce((a,b)=>a+b,0)/total*100)+' %'})));
-    const s=await rpc('bag_seal',{p_token:c.token,p_names:items.map(i=>i.f.name)});if(s.error)throw new Error('La poche n’a pas pu être scellée.');result=s}catch(e){err=e}})();
+  const job=(async()=>{try{const c=await rpc('bag_create');if(c.error)throw new Error(c.error==='rate'?'Easy there! Please try again in a few minutes.':'Something went wrong');
+    await Promise.all(items.map((it,i)=>upload(c.token,i,it.f,l=>{loaded[i]=l;$('msg').textContent='Securing… '+Math.round(loaded.reduce((a,b)=>a+b,0)/total*100)+' %'})));
+    const s=await rpc('bag_seal',{p_token:c.token,p_names:items.map(i=>i.f.name)});if(s.error)throw new Error('The pouch could not be sealed.');result=s}catch(e){err=e}})();
   items.forEach(it=>it.el.animate([{},{transform:'translate('+(W/2-66)+'px,140px) rotate(0deg)'}],{duration:420,easing:'ease-in',fill:'forwards'}));
   await wait(380);noise(.3,3500,.5,.07);
   await flap.animate([{transform:'perspective(1100px) rotateX(180deg)',filter:'brightness(.88)'},{transform:'perspective(1100px) rotateX(0deg)',filter:'brightness(1)'}],{duration:1000,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'}).finished;
@@ -340,14 +422,14 @@ $('closeB').onclick=async()=>{
   if(err){closedC.style.display='none';body.style.display=back.style.display=inside.style.display=flap.style.display='block';
     flap.animate([{transform:'perspective(1100px) rotateX(0deg)'},{transform:'perspective(1100px) rotateX(180deg)',filter:'brightness(.88)'}],{duration:700,fill:'forwards'});
     items.forEach((it,i)=>it.el.animate([{},{transform:`translate(${W/2}px,-96px)`}],{duration:500,fill:'forwards'}));
-    sealing=false;$('rowS').classList.remove('hidden');$('chips').classList.remove('hidden');title('Oups, la poche a <i>craqué</i>','');$('msg').textContent=err.message;return}
+    sealing=false;$('rowS').classList.remove('hidden');$('chips').classList.remove('hidden');title('Oops, the pouch <i>split</i>','');$('msg').textContent=err.message;return}
   const url=location.origin+location.pathname+'?p='+result.token;$('link').textContent=url;$('link').dataset.u=url;
   const ms=new Date(result.expires_at).getTime()-(new Date(result.server_now).getTime());
-  title('Ta poche est <i>fermée</i>','Envoie ce lien : il s’ouvre pendant 24 h, puis elle s’envole.');$('msg').textContent='';$('res').classList.remove('hidden');$('res').classList.add('pop')
+  title('Your pouch is <i>sealed</i>','Share this link. It will stay available for 24 hours, then disappear.');$('msg').textContent='';$('res').classList.remove('hidden');$('res').classList.add('pop')
 };
 $('copyB').onclick=async()=>{const u=$('link').dataset.u;try{await navigator.clipboard.writeText(u)}catch(e){const r=document.createRange();r.selectNode($('link'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
-  $('copyB').textContent='Copié ✓';setTimeout(()=>$('copyB').textContent='Copier',1600)};
-$('shareB').onclick=()=>{const u=$('link').dataset.u;navigator.share?navigator.share({title:'Une poche pour toi',url:u}).catch(()=>{}):$('copyB').click()};
+  $('copyB').textContent='Copied ✓';setTimeout(()=>$('copyB').textContent='Copy',1600)};
+$('shareB').onclick=()=>{const u=$('link').dataset.u;navigator.share?navigator.share({title:'A pouch for you',url:u}).catch(()=>{}):$('copyB').click()};
 
 addEventListener('resize',()=>{layout();applyT()});
 (function init(){
